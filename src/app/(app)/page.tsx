@@ -28,7 +28,7 @@ export default async function DashboardPage() {
     1
   ).toISOString();
 
-  const [packagesRes, deliveredRes, recentRes] = await Promise.all([
+  const [packagesRes, deliveredRes, disponiblesRes] = await Promise.all([
     supabase.from("packages").select("status"),
     supabase
       .from("packages")
@@ -37,8 +37,9 @@ export default async function DashboardPage() {
     supabase
       .from("packages")
       .select("id, tracking_number, status, peso_lb, tarifa_lb, tipo_cambio, total, pagado, created_at, clients(nombre)")
+      .eq("status", "disponible")
       .order("created_at", { ascending: false })
-      .limit(5),
+      .limit(10),
   ]);
 
   const counts: Record<PackageStatus, number> = {
@@ -64,7 +65,7 @@ export default async function DashboardPage() {
       0
     );
 
-  const recent = recentRes.data ?? [];
+  const disponibles = disponiblesRes.data ?? [];
 
   return (
     <div className="space-y-8">
@@ -112,22 +113,22 @@ export default async function DashboardPage() {
       <Card>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900">
-            Últimos paquetes
+            Paquetes disponibles
           </h2>
           <Link
-            href="/paquetes"
+            href="/paquetes?status=disponible"
             className="text-sm font-medium text-brand-600 hover:text-brand-700"
           >
             Ver todos
           </Link>
         </div>
-        {recent.length === 0 ? (
-          <EmptyState message="Todavía no hay paquetes registrados." />
+        {disponibles.length === 0 ? (
+          <EmptyState message="No hay paquetes disponibles." />
         ) : (
           <>
             {/* Mobile: cards view */}
             <div className="space-y-3 md:hidden">
-              {recent.map((p) => (
+              {disponibles.map((p) => (
                 <Card key={p.id} className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -173,7 +174,7 @@ export default async function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {recent.map((p) => (
+                  {disponibles.map((p) => (
                     <tr
                       key={p.id}
                       className="border-b border-gray-100 last:border-0 hover:bg-gray-50"
