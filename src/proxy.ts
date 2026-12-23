@@ -7,6 +7,8 @@ export async function proxy(request: NextRequest) {
   const isProtectedRoute =
     path === "/" ||
     path.startsWith("/clientes") ||
+    path.startsWith("/compras") ||
+    path.startsWith("/finanzas") ||
     path.startsWith("/paquetes");
 
   const isLoginRoute = path.startsWith("/login");
