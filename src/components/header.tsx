@@ -34,10 +34,22 @@ export async function Header() {
               Paquetes
             </Link>
             <Link
+              href="/compras"
+              className="rounded-md px-3 py-2 font-medium text-brand-white transition hover:bg-white/10 hover:text-brand-300"
+            >
+              Compras
+            </Link>
+            <Link
               href="/clientes"
               className="rounded-md px-3 py-2 font-medium text-brand-white transition hover:bg-white/10 hover:text-brand-300"
             >
               Clientes
+            </Link>
+            <Link
+              href="/finanzas"
+              className="rounded-md px-3 py-2 font-medium text-brand-white transition hover:bg-white/10 hover:text-brand-300"
+            >
+              Finanzas
             </Link>
           </nav>
         </div>
@@ -69,10 +81,22 @@ export async function Header() {
           Paquetes
         </Link>
         <Link
+          href="/compras"
+          className="rounded-md px-3 py-2 font-medium text-brand-white hover:bg-white/10 hover:text-brand-300"
+        >
+          Compras
+        </Link>
+        <Link
           href="/clientes"
           className="rounded-md px-3 py-2 font-medium text-brand-white hover:bg-white/10 hover:text-brand-300"
         >
           Clientes
+        </Link>
+        <Link
+          href="/finanzas"
+          className="rounded-md px-3 py-2 font-medium text-brand-white hover:bg-white/10 hover:text-brand-300"
+        >
+          Finanzas
         </Link>
       </nav>
     </header>
